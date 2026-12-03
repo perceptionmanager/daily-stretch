@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#14171f">
+<meta name="description" content="Three short stretching routines: morning, desk and night.">
+<title>Daily Stretch</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600;700&family=IBM+Plex+Serif:wght@600&display=swap" rel="stylesheet">
+<script>
+  try { var t = localStorage.getItem('pm-theme') || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+    document.documentElement.setAttribute('data-theme', t); } catch (e) { document.documentElement.setAttribute('data-theme', 'dark'); }
+</script>
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icons/icon-192.png">
+<link rel="apple-touch-icon" href="/icons/icon-192.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/perceptionmanager/design-system@v0.10.0/dist/tokens.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/perceptionmanager/design-system@v0.10.0/dist/components.css">
+<style>
+/* VOICE: calm, precise, a little warm; the perceptionmanager system applied to a personal tool.
+   IDEA: a sundial of three bands, each routine keyed to one system accent.
+   PICTURE: the live ring timer with the pose inside it.
+   COLOUR and TYPE: pm tokens only; dark by default, light via data-theme; Plex Serif heads, Plex Sans body.
+   LAYOUT: one column, 44px targets, player fills the screen. */
+@layer base{button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;min-height:44px}}
+@layer product{
+:root{--morning:var(--pm-color-amber-300);--desk:var(--pm-color-accent-secondary);--night:var(--pm-color-accent-primary)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--pm-color-surface-page);color:var(--pm-color-text-primary);font:var(--pm-type-body-size)/var(--pm-font-line-height-normal) var(--pm-font-family-sans);overflow-x:clip}
+button:focus-visible,[tabindex]:focus-visible{outline:var(--pm-focus-ring-width) solid var(--pm-color-focus-ring);outline-offset:var(--pm-focus-ring-offset)}
+.wrap{max-width:560px;margin:0 auto;padding:var(--pm-space-5,20px) 18px 40px}
+h1,h2,h3,.mname{font-family:var(--pm-font-family-display);font-weight:var(--pm-font-weight-semibold);letter-spacing:0}
+h1{font-size:clamp(28px,7vw,36px);line-height:var(--pm-font-line-height-tight);margin:8px 0 4px;text-wrap:balance}
+h2{font-size:clamp(24px,6vw,30px);line-height:var(--pm-font-line-height-tight);margin:0}
+.mute{color:var(--pm-color-text-secondary)}
+.screen{display:none}.screen.on{display:block}
+.streak{display:flex;gap:6px;margin:16px 0 22px;padding:12px 8px;background:var(--pm-color-surface-raised);border:1px solid var(--pm-color-border-subtle);border-radius:var(--pm-radius-md)}
+.day{flex:1;text-align:center;font-size:var(--pm-type-caption-size);color:var(--pm-color-text-tertiary)}
+.dots{display:flex;justify-content:center;gap:3px;margin-top:6px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--pm-color-border-strong)}
+.card{display:grid;grid-template-columns:1fr auto;align-items:center;gap:6px 12px;width:100%;text-align:left;margin-bottom:14px;position:relative;box-shadow:inset 0 3px 0 var(--c);transition:border-color var(--pm-duration-fast) ease}
+.card:hover{border-color:var(--pm-color-border-strong)}
+.card.morning{--c:var(--morning)}.card.desk{--c:var(--desk)}.card.night{--c:var(--night)}
+.card b{font-family:var(--pm-font-family-display);font-size:22px;font-weight:var(--pm-font-weight-semibold);line-height:1.15}
+.card small{font-size:var(--pm-type-small-size);color:var(--pm-color-text-secondary);grid-column:1}
+.card .go{grid-row:1/4;grid-column:2;width:52px;height:52px;border-radius:50%;background:var(--c);color:var(--pm-color-text-on-accent);display:grid;place-items:center;font-size:18px}
+.card .tag{font-size:var(--pm-type-caption-size);font-weight:var(--pm-font-weight-semibold);color:var(--pm-color-text-on-accent);background:var(--c);padding:2px 10px;border-radius:var(--pm-radius-full);justify-self:start}
+.top{display:flex;align-items:center;gap:8px;margin:0 0 8px -8px}
+.top .pm-btn{font-size:22px}
+.list{list-style:none;padding:0;margin:18px 0}
+.list li{display:grid;grid-template-columns:64px 1fr auto;gap:2px 12px;align-items:center;padding:12px 6px;border-bottom:1px solid var(--pm-color-border-subtle);cursor:pointer;border-radius:var(--pm-radius-sm)}
+.list li:hover{background:var(--pm-color-surface-tint)}
+.list .nm{font-weight:var(--pm-font-weight-semibold)}.list .cue{font-size:var(--pm-type-small-size);color:var(--pm-color-text-secondary);grid-column:2}
+.av{grid-row:1/3;width:64px;height:64px;border-radius:50%;background:#fff;border:2px solid var(--pm-color-border-subtle);overflow:hidden;padding:4px}
+.av svg,.av img{width:100%;height:100%;display:block;object-fit:contain}
+.step{display:flex;align-items:center;gap:4px;grid-row:1/3;grid-column:3}
+.step .pm-btn{--_h:40px;font-size:20px}
+.step span{width:46px;text-align:center;font-variant-numeric:tabular-nums;white-space:nowrap}
+.sw{font-size:var(--pm-type-caption-size);font-weight:var(--pm-font-weight-semibold);color:var(--pm-color-text-accent-secondary);border:1px solid var(--pm-color-border-subtle);border-radius:var(--pm-radius-xs);padding:0 5px;margin-left:6px;white-space:nowrap}
+.big{display:flex;width:100%;font-size:18px}
+.link{margin-top:8px}
+#player{position:fixed;inset:0;background:var(--pm-color-surface-page);color:var(--pm-color-text-primary);overflow:auto;background-image:radial-gradient(120% 60% at 50% 0%,color-mix(in srgb,var(--c) 16%,transparent),transparent 70%)}
+#player .wrap{min-height:100%;display:flex;flex-direction:column;gap:10px}
+.ptop{display:flex;justify-content:space-between;align-items:center}
+.ptop .pm-btn{width:auto;min-height:40px;padding:6px 14px;font-size:var(--pm-type-small-size)}
+.phase{font-size:var(--pm-type-small-size);font-weight:var(--pm-font-weight-semibold);color:var(--c);margin-top:4px}
+.mname{font-size:clamp(28px,8vw,40px);line-height:var(--pm-font-line-height-tight);margin:2px 0;text-wrap:balance}
+.pcue{font-size:var(--pm-type-body-lg-size,17px);color:var(--pm-color-text-secondary);margin:0;min-height:3em}
+.ring{position:relative;width:min(70vw,300px);aspect-ratio:1;margin:6px auto 12px}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring .track{stroke:var(--pm-color-border-subtle)}#pArc{stroke:var(--c)}#pHalf{fill:var(--pm-color-text-primary);stroke:var(--pm-color-surface-page)}
+.ring .pf{position:absolute;inset:12.5%;border-radius:50%;background:#fff;overflow:hidden;padding:7%;box-shadow:0 0 0 1px var(--pm-color-border-subtle)}.ring .pf img,.ring .pf svg{width:100%;height:100%;object-fit:contain;display:block;transform:none}
+.t{text-align:center;font-size:clamp(44px,13vw,60px);font-weight:var(--pm-font-weight-semibold);line-height:1;font-variant-numeric:tabular-nums;letter-spacing:-.01em;margin:-4px 0 2px}
+.ctl{display:flex;justify-content:center;align-items:center;gap:24px;margin-top:auto;padding-top:12px}
+.ctl .pm-btn{font-size:22px}
+.ctl .pp{--_h:72px;font-size:30px}
+.next{text-align:center;font-size:var(--pm-type-small-size);color:var(--pm-color-text-tertiary)}
+.bar{height:4px;border-radius:9px;background:var(--pm-color-border-subtle);overflow:hidden}.bar i{display:block;height:100%;background:var(--c);width:0}
+#done .wrap{text-align:center;padding-top:60px}
+.flash{position:fixed;inset:0;z-index:var(--pm-z-modal);display:grid;place-items:center;background:var(--pm-color-surface-scrim-strong);color:var(--pm-color-text-primary);text-align:center;pointer-events:none;opacity:0;transition:opacity var(--pm-duration-fast)}
+.flash.on{opacity:1}
+.flash b{display:block;font-family:var(--pm-font-family-display);font-size:clamp(38px,11vw,60px);line-height:1.05}
+.flash .ic{font-size:clamp(70px,22vw,120px);line-height:1;display:block;color:var(--c,var(--pm-color-text-accent))}
+.flash small{display:block;font-size:18px;color:var(--pm-color-text-secondary);margin-top:8px}
+@media(prefers-reduced-motion:no-preference){.flash.on .ic{animation:sw .7s ease-in-out 3}.ring circle.p{transition:stroke-dashoffset .25s linear}}
+@keyframes sw{0%,100%{transform:translateX(0)}25%{transform:translateX(-22px)}75%{transform:translateX(22px)}}
+.sides{display:flex;justify-content:center;gap:8px;margin-top:2px}.sides[hidden]{display:none}
+.sides .pm-pill__dot{visibility:hidden}
+.sides .pm-pill[aria-current]{border-color:var(--pm-color-accent-secondary);background:color-mix(in srgb,var(--pm-color-accent-secondary) 12%,var(--pm-color-surface-page));color:var(--pm-color-text-interactive-hover)}
+.sides .pm-pill[aria-current] .pm-pill__dot{visibility:visible;background:var(--pm-color-accent-secondary);box-shadow:none}
+.sides .pm-pill.soon{animation:blink .5s steps(2) infinite}
+@keyframes blink{50%{opacity:.25}}
+.sheet{position:fixed;inset:0;z-index:var(--pm-z-modal);background:var(--pm-color-surface-scrim);display:none;align-items:flex-end;justify-content:center}
+.sheet.on{display:flex}
+.sheet .box{background:var(--pm-color-surface-raised);border:1px solid var(--pm-color-border-subtle);width:100%;max-width:560px;border-radius:var(--pm-radius-lg) var(--pm-radius-lg) 0 0;padding:18px 18px 26px;display:grid;gap:10px;box-shadow:var(--pm-shadow-elevation-3)}
+.sheet h3{margin:0 0 4px;font-size:20px;display:flex;gap:12px;align-items:center}.sheet h3 .av{width:56px;height:56px;flex:none}
+.sheet .pm-btn{width:100%}
+}
+</style>
+</head>
+<body>
+
+<section id="home" class="screen on"><div class="wrap">
+  <p class="mute" id="greet" style="margin:0">Good day</p>
+  <h1>Three short stretches, spread through your day</h1>
+  <div class="streak" id="week"></div>
+  <div id="cards"></div>
+  <p class="mute" style="font-size:14px">Tip: in Chrome, tap ⋮ → <b>Install app</b>. Set three repeating alarms in your Clock app as reminders.</p>
+</div></section>
+
+<section id="routine" class="screen"><div class="wrap">
+  <div class="top"><button class="pm-btn pm-btn--tertiary pm-btn--icon-only" id="rBack" aria-label="Back"><svg class="pm-btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><span class="mute" id="rTime"></span></div>
+  <h2 id="rName"></h2>
+  <p class="mute" id="rDesc" style="margin:6px 0 0"></p>
+  <ul class="list" id="rList"></ul>
+  <button class="pm-btn pm-btn--primary big" id="rStart">Start routine</button>
+  <button class="pm-btn pm-btn--tertiary link" id="rReset">Reset hold times to default</button>
+</div></section>
+
+<section id="player" class="screen"><div class="wrap">
+  <div class="ptop"><button class="pm-btn pm-btn--ghost" id="pExit">✕ End</button><button class="pm-btn pm-btn--ghost" id="pVoice">Voice on</button></div>
+  <div class="bar"><i id="pBar"></i></div>
+  <div class="phase" id="pPhase"></div>
+  <div class="mname" id="pName"></div>
+  <p class="pcue" id="pCue"></p>
+  <div class="ring"><svg viewBox="0 0 100 100"><circle class="track" cx="50" cy="50" r="45" fill="none" stroke-width="5"/><circle class="p" id="pArc" cx="50" cy="50" r="45" fill="none" stroke-width="5" stroke-linecap="round" stroke-dasharray="282.74" stroke-dashoffset="0"/><circle id="pHalf" cx="5" cy="50" r="3.2" stroke-width="1.5" style="display:none"/></svg><div class="pf" id="pFig"></div></div>
+  <div class="t" id="pT" aria-live="off">0</div>
+  <div class="sides" id="pSides" hidden><span class="pm-pill" id="pS1"><span class="pm-pill__dot"></span>Side 1</span><span class="pm-pill" id="pS2"><span class="pm-pill__dot"></span>Side 2</span></div>
+  <div class="next" id="pNext"></div>
+  <div class="ctl"><button class="pm-btn pm-btn--ghost pm-btn--icon-only" id="pPrev" aria-label="Previous stretch"><svg class="pm-btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4v16"/><path d="M17.971 4.285A2 2 0 0 1 21 6v12a2 2 0 0 1-3.029 1.715l-9.997-5.998a2 2 0 0 1-.003-3.432z"/></svg></button><button class="pm-btn pm-btn--primary pm-btn--icon-only pp" id="pPlay" aria-label="Pause"><svg class="pm-btn__icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="5.5" y="4" width="4.5" height="16" rx="1.5"/><rect x="14" y="4" width="4.5" height="16" rx="1.5"/></svg></button><button class="pm-btn pm-btn--ghost pm-btn--icon-only" id="pSkip" aria-label="Next stretch"><svg class="pm-btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 4v16"/><path d="M6.029 4.285A2 2 0 0 0 3 6v12a2 2 0 0 0 3.029 1.715l9.997-5.998a2 2 0 0 0 .003-3.432z"/></svg></button></div>
+</div></section>
+
+<div class="flash" id="pFlash" aria-live="assertive"><div><span class="ic">⇄</span><b>Switch sides</b><small>Same stretch, other side</small></div></div>
+
+<div class="sheet" id="sheet"><div class="box"><h3 id="shT"></h3>
+<button class="pm-btn pm-btn--primary big" id="shOne">Do just this stretch</button>
+<button class="pm-btn pm-btn--ghost" id="shFrom">Start routine from here</button>
+<button class="pm-btn pm-btn--tertiary" id="shNo">Cancel</button></div></div>
+
+<section id="done" class="screen"><div class="wrap">
+  <h1 id="dTitle">Nice work</h1>
+  <p class="mute" id="dMsg"></p>
+  <button class="pm-btn pm-btn--primary big" id="dHome" style="margin-top:28px">Done</button>
+</div></section>
+
+<script>
+{
+// [name, seconds, sided, cue]
+const R={
+ morning:{name:'Morning',sub:'System Boot',hint:'Right after waking',desc:'Ease out of sleep: spine, hips and hamstrings first, then stand tall.',fg:'#2a1a00',moves:[
+  ['Knees-to-Chest',30,0,'On your back, hug both knees in. Rock gently side to side.'],
+  ['Cat-Cow',45,0,'On hands and knees, arch and round the spine slowly with your breath.'],
+  ["Child's Pose",30,0,'Sit hips back toward heels, arms long, forehead down.'],
+  ['Low Lunge',60,1,'Back knee down, sink hips forward until the front of the hip opens.'],
+  ['Wide-Leg Forward Bend',30,0,'Feet wide, hinge at the hips, let the head hang heavy.'],
+  ['Standing Side Bend',60,1,'Reach one arm overhead and lean away. Keep both feet planted.'],
+  ['Neck Rolls',30,0,'Slow half circles, ear to chest to ear. Skip the back half.'],
+  ['Upward Salute',30,0,'Arms overhead, lift the chest, take three big breaths.']]},
+ desk:{name:'Desk',sub:'Gargoyle Recovery',hint:'Mid-day, at your desk',desc:'Undo screen posture: open the chest and shoulders, bring the head back over the spine.',moves:[
+  ['Chin Retraction Hold',15,0,'Slide the chin straight back, making a double chin. Eyes level.'],
+  ['Single Arm Doorway Stretch',60,1,'Forearm on the door frame at shoulder height, turn the body away.'],
+  ['Upward Salute',30,0,'Arms overhead, reach tall, ribs soft.'],
+  ['Chin Retraction Hold',15,0,'Chin back again. Feel the base of the skull lengthen.'],
+  ['Wall Hang',30,0,'Hands on the wall, walk back and let the chest drop between the arms.'],
+  ['Doorway Stretch',30,0,'Both forearms on the frame, step through until the chest opens.'],
+  ['Shoulder Cross',30,1,'Pull one straight arm across the chest with the other hand.'],
+  ['Reverse Shoulder Stretch',30,0,'Clasp hands behind your back, straighten arms, lift slightly.'],
+  ['Chair Neck Side Tilts',30,1,'Seated, hold the chair edge with one hand and tilt the head away.'],
+  ['Chin Retraction Hold',15,0,'One last chin tuck. Sit tall and get back to work.']]},
+ night:{name:'Night',sub:'Graceful Shutdown',hint:'Before bed',desc:'Long, gentle holds to let the body settle before sleep.',moves:[
+  ['Upward Dog',60,0,'Lying face down, press up through straight arms, shoulders down.'],
+  ["Child's Pose",60,0,'Knees wide, hips to heels, breathe into the low back.'],
+  ['Knees-to-Chest',60,0,'On your back, hug knees in and let the low back release.'],
+  ['Happy Baby',60,0,'Hold the outer feet, knees toward armpits, rock gently.'],
+  ['Lying Butterfly',60,0,'Soles together, knees fall open, hands on belly.'],
+  ['Lying Quad Stretch',60,1,'On your side, pull the top foot toward your seat.'],
+  ['Legs Up the Wall',120,0,'Hips near the wall, legs up, arms relaxed. Just breathe.']]}
+};
+
+// Original pose figures: h=head, t=torso, g=legs, a=arms, p=props path, top=view from above
+const P={
+ 'Knees-to-Chest':{h:[18,76],t:[[27,79],[58,81]],g:[[[58,81],[50,58],[66,64]]],a:[[[32,78],[46,64],[56,61]]]},
+ 'Lying Spinal Twist':{top:1,h:[50,16],t:[[50,25],[50,58]],g:[[[50,58],[73,69],[63,87]],[[50,58],[76,62],[68,80]]],a:[[[14,24],[50,29],[86,24]]]},
+ 'Cat-Cow':{h:[81,61],t:[[34,58],[52,50],[70,57]],g:[[[34,58],[34,86],[12,86]]],a:[[[70,57],[71,86]]]},
+ "Child's Pose":{h:[68,79],t:[[26,71],[44,66],[60,74]],g:[[[26,71],[48,86],[20,86]]],a:[[[60,74],[92,85]]]},
+ 'Low Lunge':{h:[50,21],t:[[44,62],[48,31]],g:[[[44,62],[24,86],[6,86]],[[72,86],[67,62],[44,62]]],a:[[[48,33],[55,9]]]},
+ 'Wide-Leg Forward Bend':{h:[50,72],t:[[50,44],[50,61]],g:[[[16,86],[50,44],[84,86]]],a:[[[50,58],[38,86]],[[50,58],[62,86]]]},
+ 'Standing Side Bend':{h:[34,20],t:[[50,54],[46,40],[40,28]],g:[[[42,86],[50,54],[58,86]]],a:[[[40,32],[36,54]],[[46,31],[34,12],[20,12]]]},
+ 'Neck Rolls':{h:[58,19],t:[[50,54],[50,29]],g:[[[42,86],[50,54],[58,86]]],a:[[[36,56],[40,31],[60,31],[64,56]]],p:'M68 10 A16 16 0 0 1 72 30'},
+ 'Upward Salute':{h:[48,19],t:[[50,54],[49,29]],g:[[[50,86],[50,54]]],a:[[[49,31],[45,5]]]},
+ 'Chin Retraction Hold':{h:[48,19],t:[[50,54],[50,29]],g:[[[50,86],[50,54]]],a:[[[50,31],[53,55]]],p:'M76 19 H63 M67 15 L63 19 L67 23'},
+ 'Single Arm Doorway Stretch':{h:[53,19],t:[[50,54],[50,29]],g:[[[52,86],[50,54]]],a:[[[50,31],[30,31],[30,15]]],p:'M25 86 V6'},
+ 'Wall Hang':{h:[78,51],t:[[40,46],[70,44]],g:[[[40,46],[40,86]]],a:[[[70,44],[86,40]]],p:'M90 86 V8'},
+ 'Doorway Stretch':{h:[50,19],t:[[50,54],[50,29]],g:[[[42,86],[50,54],[58,86]]],a:[[[23,15],[23,32],[77,32],[77,15]]],p:'M17 86 V6 H83 V86'},
+ 'Shoulder Cross':{h:[50,19],t:[[50,54],[50,29]],g:[[[42,86],[50,54],[58,86]]],a:[[[58,32],[26,38]],[[42,32],[38,46],[34,38]]]},
+ 'Reverse Shoulder Stretch':{h:[55,19],t:[[50,54],[53,29]],g:[[[50,86],[50,54]]],a:[[[53,31],[36,48],[32,56]]]},
+ 'Chair Neck Side Tilts':{h:[42,24],t:[[50,62],[50,34]],g:[[[40,86],[40,62],[60,62],[60,86]]],a:[[[33,60],[40,36],[60,36],[67,60]]],p:'M27 64 H73 M31 64 V87 M69 64 V87'},
+ 'Rag Doll':{h:[63,74],t:[[42,44],[58,62]],g:[[[44,86],[47,66],[42,44]]],a:[[[57,59],[57,84]]]},
+ 'Upward Dog':{h:[76,42],t:[[46,80],[70,52]],g:[[[8,86],[46,80]]],a:[[[70,54],[70,86]]]},
+ 'Happy Baby':{h:[18,78],t:[[26,80],[54,80]],g:[[[54,80],[47,58],[62,40]]],a:[[[32,80],[48,60],[61,42]]]},
+ 'Lying Butterfly':{top:1,h:[50,14],t:[[50,23],[50,56]],g:[[[50,56],[22,72],[50,86],[78,72],[50,56]]],a:[[[31,52],[38,28],[62,28],[69,52]]]},
+ 'Lying Quad Stretch':{h:[15,74],t:[[24,78],[52,80]],g:[[[52,80],[92,82]],[[52,80],[74,70],[56,57]]],a:[[[30,76],[46,66],[55,58]]]},
+ 'Legs Up the Wall':{h:[17,80],t:[[26,82],[66,82]],g:[[[66,82],[69,12]]],a:[[[36,82],[30,70]]],p:'M75 86 V4'}
+};
+const pd=a=>a.map((p,i)=>(i?'L':'M')+p.join(' ')).join('');
+const SKIN='#eab38b',SKIN2='#c98c63',HAIR='#3a2a22',PANTS='#2e3150',PANTS2='#1c1e33';
+const line=(pts,c,w,o)=>`<path d="${pd(pts)}" stroke="${o}" stroke-width="${w+2.4}"/><path d="${pd(pts)}" stroke="${c}" stroke-width="${w}"/>`;
+function fig(name,shirt){const f=P[name];if(!f)return'';const sh2='rgba(0,0,0,.28)';
+  const ends=f.a.map(a=>a[a.length-1]);if(f.g)f.g.forEach(g=>{});
+  const base=f.top?'<rect x="24" y="3" width="52" height="94" rx="7" fill="#e3dfee"/>':'<rect x="2" y="87" width="96" height="6" rx="3" fill="#e3dfee"/>';
+  const [hx,hy]=f.h;
+  return `<svg viewBox="0 0 100 100" aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round">${base}${f.p?`<path d="${f.p}" stroke="#b9b3cc" stroke-width="4"/>`:''}
+  ${f.g.map((g,i)=>line(g,i?PANTS2:PANTS,9,'#15162a')).join('')}
+  <path d="${pd(f.t)}" stroke="#15162a" stroke-width="16"/><path d="${pd(f.t)}" stroke="${shirt}" stroke-width="13.5"/>
+  ${f.a.map(a=>line(a,SKIN,5.5,SKIN2)).join('')}
+  ${ends.map(e=>`<circle cx="${e[0]}" cy="${e[1]}" r="3.4" fill="${SKIN}" stroke="${SKIN2}" stroke-width="1"/>`).join('')}
+  <circle cx="${hx}" cy="${hy}" r="8" fill="${SKIN}" stroke="${SKIN2}" stroke-width="1.2"/><path d="M${hx-8} ${hy} A8 8 0 0 1 ${hx+8} ${hy} Q${hx} ${hy-3} ${hx-8} ${hy}Z" fill="${HAIR}"/></svg>`}
+const slug=n=>n.toLowerCase().replace(/'/g,'').replace(/[^a-z0-9]+/g,'-');
+const PICS=new Set(['knees-to-chest','cat-cow','childs-pose','low-lunge','wide-leg-forward-bend','standing-side-bend','neck-rolls','upward-salute','chin-retraction-hold','single-arm-doorway-stretch','wall-hang','doorway-stretch','shoulder-cross','reverse-shoulder-stretch','chair-neck-side-tilts','upward-dog','happy-baby','lying-butterfly','lying-quad-stretch','legs-up-the-wall']);
+const pic=(n,shirt)=>PICS.has(slug(n))?`<img src="/img/${slug(n)}.jpg" alt="" loading="lazy">`:fig(n,shirt);
+const SHIRT={morning:'#e8892a',desk:'#2f5bd3',night:'#6a5acd'};
+const IC_PAUSE='<svg class="pm-btn__icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="5.5" y="4" width="4.5" height="16" rx="1.5"/><rect x="14" y="4" width="4.5" height="16" rx="1.5"/></svg>',IC_PLAY='<svg class="pm-btn__icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.14v13.72a1.2 1.2 0 0 0 1.82 1.03l11-6.86a1.2 1.2 0 0 0 0-2.06l-11-6.86A1.2 1.2 0 0 0 8 5.14z"/></svg>';
+const READY=5,$=id=>document.getElementById(id);
+let S={holds:{},log:{}};
+try{S=Object.assign(S,JSON.parse(localStorage.getItem('dailyStretch')||'{}'))}catch(e){}
+if(!S.v2){delete S.holds.morning;delete S.holds.night;S.v2=1}
+const save=()=>{try{localStorage.setItem('dailyStretch',JSON.stringify(S))}catch(e){}};
+const today=(d=new Date())=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const hold=(id,i)=>(S.holds[id]&&S.holds[id][i]!=null)?S.holds[id][i]:R[id].moves[i][1];
+const total=id=>R[id].moves.reduce((a,m,i)=>a+hold(id,i),0);
+const fmt=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
+const show=id=>{document.querySelectorAll('.screen').forEach(e=>e.classList.toggle('on',e.id===id));window.scrollTo(0,0)};
+const suggested=()=>{const h=new Date().getHours();return h<11?'morning':h<18?'desk':'night'};
+
+function home(){
+  const h=new Date().getHours();
+  $('greet').textContent=h<12?'Good morning':h<18?'Good afternoon':'Good evening';
+  const done=S.log[today()]||[];
+  let w='';
+  for(let k=6;k>=0;k--){const d=new Date();d.setDate(d.getDate()-k);const l=S.log[today(d)]||[];
+    w+=`<div class="day">${'SMTWTFS'[d.getDay()]}<div class="dots">${['morning','desk','night'].map(r=>`<span class="dot" style="${l.includes(r)?'background:var(--'+r+')':''}"></span>`).join('')}</div></div>`}
+  $('week').innerHTML=w;
+  const sug=suggested();
+  $('cards').innerHTML=['morning','desk','night'].map(id=>`<button class="pm-card card ${id} ${done.includes(id)?'done':''}" data-r="${id}">
+    ${id===sug?'<span class="tag">Up next</span>':''}<b>${R[id].name} · ${R[id].sub}</b><small>${R[id].hint} · ${R[id].moves.length} moves · ${Math.round(total(id)/60)} min${done.includes(id)?' · ✓ done today':''}</small><span class="go">▶</span></button>`).join('');
+  show('home');
+}
+$('cards').addEventListener('click',e=>{const b=e.target.closest('[data-r]');if(b)openR(b.dataset.r)});
+
+let cur='night';
+function openR(id){cur=id;document.documentElement.style.setProperty('--c',`var(--${id})`);const r=R[id];
+  $('rName').textContent=r.name+' · '+r.sub;$('rDesc').textContent=r.desc;
+  $('rStart').style.setProperty('--c',`var(--${id})`);
+  renderList();show('routine')}
+function renderList(){const r=R[cur];
+  $('rTime').textContent=fmt(total(cur))+' total';
+  $('rList').innerHTML=r.moves.map((m,i)=>`<li data-m="${i}" tabindex="0"><span class="av" style="--c:var(--${cur})">${pic(m[0],SHIRT[cur])}</span><span class="nm">${m[0]}${m[2]?'<span class="sw" title="Both sides">⇄ sides</span>':''}</span><span class="cue">${m[3]}</span>
+   <span class="step"><button class="pm-btn pm-btn--ghost pm-btn--icon-only" data-i="${i}" data-d="-15" aria-label="Shorter">−</button><span>${fmt(hold(cur,i))}</span><button class="pm-btn pm-btn--ghost pm-btn--icon-only" data-i="${i}" data-d="15" aria-label="Longer">+</button></span></li>`).join('')}
+let pick=0;
+$('rList').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(!b){const li=e.target.closest('[data-m]');if(li)openSheet(+li.dataset.m);return}const i=+b.dataset.i;
+  const v=Math.min(300,Math.max(15,hold(cur,i)+ +b.dataset.d));(S.holds[cur]=S.holds[cur]||{})[i]=v;save();renderList()});
+function openSheet(i){pick=i;const m=R[cur].moves[i];
+  $('shT').innerHTML=`<span class="av">${pic(m[0],SHIRT[cur])}</span><span></span>`;$('shT').lastChild.textContent=m[0]+' · '+fmt(hold(cur,i));
+  $('shOne').style.setProperty('--c',`var(--${cur})`);
+  $('shFrom').hidden=i===0;$('sheet').classList.add('on')}
+const closeSheet=()=>$('sheet').classList.remove('on');
+$('shNo').onclick=closeSheet;$('sheet').onclick=e=>{if(e.target.id==='sheet')closeSheet()};
+$('shOne').onclick=()=>{closeSheet();play(pick,true)};$('shFrom').onclick=()=>{closeSheet();play(pick,false)};
+$('rReset').onclick=()=>{delete S.holds[cur];save();renderList()};
+$('rBack').onclick=home;
+
+// ---- player ----
+let lastSw=-1,Q=[],qi=0,endAt=0,left=0,paused=false,raf=0,voice=true,switched=false,lastBeep=-1,actx=null,lock=null;
+try{voice=localStorage.getItem('dsVoice')!=='off'}catch(e){}
+function beep(f=880,d=.15,n=1){if(!actx)return;for(let k=0;k<n;k++){const o=actx.createOscillator(),g=actx.createGain(),t=actx.currentTime+k*.22;
+  o.frequency.value=f;o.type='sine';g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.3,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(actx.destination);o.start(t);o.stop(t+d+.05)}}
+function say(t){if(!voice||!('speechSynthesis' in window))return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.rate=.95;speechSynthesis.speak(u)}catch(e){}}
+async function wake(){try{lock=await navigator.wakeLock.request('screen')}catch(e){}}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&$('player').classList.contains('on'))wake()});
+
+let single=false;
+$('rStart').onclick=()=>play(0,false);
+function play(from,only){single=only;
+  try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();actx.resume()}catch(e){}
+  const r=R[cur];Q=[];r.moves.forEach((m,i)=>{if(i<from||(only&&i!==from))return;Q.push({k:'ready',i,d:READY});Q.push({k:'hold',i,d:hold(cur,i)})});
+  const p=$('player');p.style.setProperty('--c',`var(--${cur})`);
+  $('pVoice').textContent=voice?'Voice on':'Voice off';
+  show('player');wake();start(0)}
+
+function start(n){qi=n;const s=Q[qi],m=R[cur].moves[s.i];switched=false;lastBeep=-1;paused=false;
+  left=s.d*1000;endAt=Date.now()+left;setPP(false);
+  $('pName').textContent=m[0];$('pFig').innerHTML=pic(m[0],SHIRT[cur]);$('pCue').textContent=m[3];
+  $('pPhase').textContent=s.k==='ready'?`Get ready · ${s.i+1} of ${R[cur].moves.length}`:`Hold · ${s.i+1} of ${R[cur].moves.length}`;
+  $('pSides').hidden=!m[2];$('pHalf').style.display=(s.k==='hold'&&m[2])?'':'none';sidePills(s.k==='hold'?1:0,false);lastSw=-1;$('pFlash').classList.remove('on');
+  const nx=single?null:R[cur].moves[s.i+1];$('pNext').textContent=single?'Single stretch':nx?'Next: '+nx[0]:'Last one';
+  $('pBar').style.width=(s.i/R[cur].moves.length*100)+'%';
+  if(s.k==='ready')say(m[0]+(m[2]?'. Both sides. Start with one side.':''));else{beep(660,.25);}
+  cancelAnimationFrame(raf);loop()}
+function loop(){const s=Q[qi];const ms=paused?left:Math.max(0,endAt-Date.now());const sec=Math.ceil(ms/1000);
+  $('pT').textContent=s.k==='ready'?sec:fmt(sec);
+  $('pArc').style.strokeDashoffset=(282.74*(1-ms/(s.d*1000))).toFixed(1);
+  const m=R[cur].moves[s.i];
+  if(s.k==='hold'&&m[2]&&!switched){const toSw=Math.ceil((ms-s.d*500)/1000);
+    if(!paused&&toSw<=3&&toSw>0&&toSw!==lastSw){lastSw=toSw;beep(600,.07);sidePills(1,true)}
+    if(ms<=s.d*500){switched=true;sidePills(2,false);switchCue()}}
+  if(!paused&&sec<=3&&sec>0&&sec!==lastBeep&&s.k==='hold'){lastBeep=sec;beep(520,.08)}
+  if(!paused&&ms<=0){qi+1<Q.length?start(qi+1):finish();return}
+  raf=requestAnimationFrame(loop)}
+$('pPlay').onclick=()=>{if(paused){paused=false;endAt=Date.now()+left;setPP(false)}else{paused=true;left=Math.max(0,endAt-Date.now());setPP(true)}};
+$('pSkip').onclick=()=>{const n=Q[qi].k==='ready'?qi+1:qi+1;n<Q.length?start(n):finish()};
+$('pPrev').onclick=()=>{const base=qi-(Q[qi].k==='hold'?1:0);start(Q[qi].k==='hold'&&Date.now()-(endAt-Q[qi].d*1000)>3000?base:Math.max(0,base-2))};
+$('pVoice').onclick=()=>{voice=!voice;$('pVoice').textContent=voice?'Voice on':'Voice off';try{localStorage.setItem('dsVoice',voice?'on':'off')}catch(e){}};
+$('pExit').onclick=()=>{stop();openR(cur)};
+function sidePills(n,soon){[[1,$('pS1')],[2,$('pS2')]].forEach(([k,el])=>{k===n?el.setAttribute('aria-current','step'):el.removeAttribute('aria-current');el.classList.toggle('soon',!!soon)})}
+let flashT=0;
+function switchCue(){
+  if(actx){[[660,0],[990,.18],[660,.5],[990,.68]].forEach(([f,d])=>{const o=actx.createOscillator(),g=actx.createGain(),t=actx.currentTime+d;o.frequency.value=f;o.type='triangle';g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.35,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+.16);o.connect(g).connect(actx.destination);o.start(t);o.stop(t+.2)})}
+  try{navigator.vibrate&&navigator.vibrate([250,120,250])}catch(e){}
+  setTimeout(()=>say('Switch sides'),900);
+  const f=$('pFlash');f.classList.add('on');clearTimeout(flashT);flashT=setTimeout(()=>f.classList.remove('on'),2200)}
+function setPP(p){$('pPlay').innerHTML=p?IC_PLAY:IC_PAUSE;$('pPlay').setAttribute('aria-label',p?'Resume':'Pause')}
+function stop(){$('pFlash').classList.remove('on');cancelAnimationFrame(raf);try{speechSynthesis.cancel()}catch(e){}try{lock&&lock.release();lock=null}catch(e){}}
+function finish(){stop();beep(784,.2,3);say('All done. Nice work.');
+  if(single){openR(cur);return}
+  const t=today();S.log[t]=S.log[t]||[];if(!S.log[t].includes(cur))S.log[t].push(cur);save();
+  const left3=['morning','desk','night'].filter(r=>!S.log[t].includes(r));
+  $('dTitle').textContent=R[cur].name+' routine done';
+  $('dMsg').textContent=left3.length?`${fmt(total(cur))} of stretching. Still to go today: ${left3.map(r=>R[r].name.toLowerCase()).join(' and ')}.`:'All three done today. See you tomorrow morning.';
+  $('dHome').style.setProperty('--c',`var(--${cur})`);
+  show('done')}
+$('dHome').onclick=home;
+home();
+}
+</script>
+<script>if('serviceWorker' in navigator){addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}))}</script>
+</body>
+</html>
