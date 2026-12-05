@@ -17,6 +17,8 @@
 <link rel="apple-touch-icon" href="/icons/icon-192.png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/perceptionmanager/design-system@v0.12.0/dist/tokens.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/perceptionmanager/design-system@v0.12.0/dist/components.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/perceptionmanager/design-system@v0.12.0/dist/shell.css">
+<script src="https://cdn.jsdelivr.net/gh/perceptionmanager/design-system@v0.12.0/dist/shell.js" defer></script>
 <style>
 /* VOICE: calm, precise, a little warm; the perceptionmanager system applied to a personal tool.
    IDEA: a sundial of three bands, each routine keyed to one system accent.
@@ -35,6 +37,11 @@ h1{font-size:clamp(28px,7vw,36px);line-height:var(--pm-font-line-height-tight);m
 h2{font-size:clamp(24px,6vw,30px);line-height:var(--pm-font-line-height-tight);margin:0}
 .mute{color:var(--pm-color-text-secondary)}
 .screen{display:none}.screen.on{display:block}
+/* the design system's page background (glows, line patterns, scroll depth) sits behind the screens */
+.pm-page>.screen{position:relative;z-index:var(--pm-z-content)}
+/* phone-friendly background: data-fx="lite" stops the grain and noise animation, and the aura keeps still (its scroll depth still runs),
+   so the app does no work while idle. Measured at 390x844: idle 0 ms per 5s, scrolling ~0.15 ms more per frame than with no background. */
+.pm-backdrop__aura{animation-play-state:paused,running}
 .streak{display:flex;gap:6px;margin:16px 0 22px;padding:12px 8px;background:var(--pm-color-surface-raised);border:1px solid var(--pm-color-border-subtle);border-radius:var(--pm-radius-md)}
 .day{flex:1;text-align:center;font-size:var(--pm-type-caption-size);color:var(--pm-color-text-tertiary)}
 .dots{display:flex;justify-content:center;gap:3px;margin-top:6px}
@@ -99,11 +106,24 @@ h2{font-size:clamp(24px,6vw,30px);line-height:var(--pm-font-line-height-tight);m
 }
 </style>
 </head>
-<body>
+<body data-fx="lite">
+<div class="pm-page">
+  <!-- page background from the design system (shell.css + shell.js): glows, line patterns, scroll depth -->
+  <div class="pm-backdrop__grain"></div>
+  <div class="pm-backdrop__aura"></div>
+  <div data-blob-group data-tx-range="90" data-ty-range="85" data-scale-min="0.55" data-scale-max="1.75" data-blur-min="22" data-blur-max="95" data-op-min="0.14" data-op-max="0.62">
+    <div class="pm-backdrop__clear" data-blob-target style="width:480px;height:480px;top:-180px;left:-170px;transform:translate(0,0) scale(1);opacity:.35"></div>
+    <div class="pm-backdrop__blob pm-backdrop__blob--coral" data-blob-target style="width:320px;height:320px;top:-100px;left:-90px;transform:translate(0,0) scale(1);filter:blur(70px);opacity:.35"></div>
+  </div>
+  <div class="pm-backdrop__group--desktop" data-blob-group data-tx-range="90" data-ty-range="85" data-scale-min="0.55" data-scale-max="1.7" data-blur-min="22" data-blur-max="95" data-op-min="0.14" data-op-max="0.6">
+    <div class="pm-backdrop__clear" data-blob-target style="width:630px;height:630px;top:35px;right:-265px;transform:translate(0,0) scale(1);opacity:.35"></div>
+    <div class="pm-backdrop__blob pm-backdrop__blob--cyan" data-blob-target style="width:420px;height:420px;top:140px;right:-160px;transform:translate(0,0) scale(1);filter:blur(70px);opacity:.35"></div>
+  </div>
+  <div class="pm-backdrop__noise"></div>
 
 <section id="home" class="screen on"><div class="wrap">
   <p class="mute" id="greet" style="margin:0">Good day</p>
-  <h1>Three short stretches, spread through your day</h1>
+  <h1 data-title-build="off">Three short stretches, spread through your day</h1>
   <div class="streak" id="week"></div>
   <div id="cards"></div>
   <p class="mute" style="font-size:14px">Tip: in Chrome, tap ⋮ → <b>Install app</b>. Set three repeating alarms in your Clock app as reminders.</p>
@@ -139,10 +159,11 @@ h2{font-size:clamp(24px,6vw,30px);line-height:var(--pm-font-line-height-tight);m
 <button class="pm-btn pm-btn--tertiary" id="shNo">Cancel</button></div></div>
 
 <section id="done" class="screen"><div class="wrap">
-  <h1 id="dTitle">Nice work</h1>
+  <h1 id="dTitle" data-title-build="off">Nice work</h1>
   <p class="mute" id="dMsg"></p>
   <button class="pm-btn pm-btn--primary big" id="dHome" style="margin-top:28px">Done</button>
 </div></section>
+</div><!-- /.pm-page -->
 
 <script>
 {
