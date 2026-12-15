@@ -1,5 +1,5 @@
 // Offline cache. Bump VERSION whenever you change any file, so phones pick up the update.
-const VERSION = 'v7';
+const VERSION = 'v8';
 const CACHE = 'daily-stretch-' + VERSION;
 const SHELL = [
   '/', '/index.html', '/manifest.webmanifest',
@@ -27,10 +27,10 @@ const SHELL = [
 ];
 // Design system CSS from jsDelivr: cached too, but a hiccup there never blocks the install.
 const REMOTE = [
-  'https://cdn.jsdelivr.net/gh/perceptionmanager/design-system@v0.17.0/dist/tokens.css',
-  'https://cdn.jsdelivr.net/gh/perceptionmanager/design-system@v0.17.0/dist/components.css',
-  'https://cdn.jsdelivr.net/gh/perceptionmanager/design-system@v0.17.0/dist/shell.css',
-  'https://cdn.jsdelivr.net/gh/perceptionmanager/design-system@v0.17.0/dist/shell.js'
+  'https://cdn.jsdelivr.net/gh/perceptionmanager/design-system@v0.18.0/dist/tokens.css',
+  'https://cdn.jsdelivr.net/gh/perceptionmanager/design-system@v0.18.0/dist/components.css',
+  'https://cdn.jsdelivr.net/gh/perceptionmanager/design-system@v0.18.0/dist/shell.css',
+  'https://cdn.jsdelivr.net/gh/perceptionmanager/design-system@v0.18.0/dist/shell.js'
 ];
 
 self.addEventListener('install', e => {
